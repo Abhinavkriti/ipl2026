@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL 2026 – Prediction Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #0a0f1e; var(--surface): #111827; --surface2: #1a2236;
+    --border: #1e2d45; --accent: #f7b731; --accent2: #ff5e57;
+    --green: #26de81; --red: #fc5c65; --text: #e8eaf0; --muted: #6b7a99;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #0a0f1e 0%, #0f1f3d 50%, #0a0f1e 100%); border-bottom: 1px solid var(--border); padding: 40px 24px 32px; text-align: center; }
+  .hero h1 { font-family: 'Black Han Sans', sans-serif; font-size: clamp(2rem, 5vw, 3.6rem); color: var(--accent); }
+  .hero p { color: var(--muted); font-size: .95rem; margin-top: 8px; }
+  .main { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+  .section-title { font-family: 'Black Han Sans', sans-serif; font-size: 1.4rem; color: var(--accent); margin: 32px 0 16px; padding-left: 12px; border-left: 4px solid var(--accent); }
+  
+  /* Form Styles */
+  .prediction-card { background: var(--surface); padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 24px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  input, select { background: var(--surface2); color: var(--text); border: 1px solid var(--border); padding: 10px; border-radius: 6px; font-family: inherit; }
+  button { background: var(--accent); color: #000; font-weight: bold; border: none; padding: 10px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+  button:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🏏 IPL 2026 PREDICTION TRACKER</h1>
+  <p>Live & Automated Matches</p>
+</div>
+
+<div class="main">
+  <div class="section-title">🔮 Make Your Prediction</div>
+  <div class="prediction-card">
+    <form id="predictionForm" class="form-grid">
+      <input type="text" id="userName" placeholder="Your Name" required>
+      <input type="email" id="userEmail" placeholder="Email Address" required>
+      <select id="userLocation" required>
+        <option value="" disabled selected>Select Location</option>
+        <option value="Gurgaon">Gurgaon</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Chennai">Chennai</option>
+      </select>
+      <select id="matchSelect" required>
+        <option value="" disabled selected>Loading Matches...</option>
+      </select>
+      <select id="teamSelect" required>
+        <option value="" disabled selected>Select Winner</option>
+      </select>
+      <button type="submit">Submit Prediction</button>
+    </form>
+    <p id="formStatus" style="margin-top: 12px; font-weight: bold;"></p>
+  </div>
+
+  <div class="section-title">🏆 Live Leaderboard (Refresh to update)</div>
+  <p style="color: var(--muted); margin-bottom: 20px;">*Leaderboard will display once predictions are submitted and matches finish.*</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
